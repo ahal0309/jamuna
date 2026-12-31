@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Navbar from "./components/Navbar";
 
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -13,44 +14,45 @@ export default function HomePage() {
   const productCategories = [
     {
       id: "fish",
-      title: "FISH & SEAFOOD",
+      title: "Fish",
       tagline: "Wild caught & river sourced freshness",
       image: "/images/hero-fish.webp",
       desc: "Authentic Hilsha (Ilish), Boal, Ayre, Rohu, Katla, and freshwater river catches.",
-    },
-    {
-      id: "vegetables",
-      title: "FROZEN VEGETABLES",
-      tagline: "Farm fresh flash-frozen vegetables",
-      image: "/images/hero-fish.webp",
-      desc: "Pointed Gourd (Potol), Snake Gourd (Chichinga), Green Jackfruit, and Taro Root.",
+      subcategories: [
+        "Block 250 grams",
+        "Whole fish",
+        "Block fish 500 grams",
+        "Vacuum pack",
+      ],
     },
     {
       id: "snacks",
-      title: "SNACKS & BAKERY",
+      title: "Snacks",
       tagline: "Traditional flatbreads & savouries",
       image: "/images/hero-fish.webp",
       desc: "Multi-layered Porotas, Aloo Porota, Dal Puri, and crisp authentic Singaras.",
+      subcategories: [],
     },
     {
-      id: "sweets",
-      title: "SWEETS & DAIRY",
+      id: "sweet",
+      title: "Sweet",
       tagline: "Authentic festive confections",
       image: "/images/hero-fish.webp",
       desc: "Classic Gulab Jamun, spongy Bengali Rasgulla, Chomchom, and Saffron Rasmalai.",
+      subcategories: [],
+    },
+    {
+      id: "vegetables",
+      title: "Vegetables",
+      tagline: "Farm fresh flash-frozen vegetables",
+      image: "/images/hero-fish.webp",
+      desc: "Pointed Gourd (Potol), Snake Gourd (Chichinga), Green Jackfruit, and Taro Root.",
+      subcategories: [],
     },
   ];
 
-  const aboutWords = [
-    "At", "Rose,", "our", "customers", "are", "at", "the", "heart", "of", "everything", "we", "do.",
-    "Since", "2013,", "we", "have", "been", "importing", "quality", "food", "products", "and",
-    "serving", "diverse", "communities", "across", "Canada.", "Our", "portfolio", "includes",
-    "freshwater", "fish,", "frozen", "vegetables,", "snacks,", "and", "sweets,", "carefully",
-    "selected", "to", "meet", "the", "needs", "and", "preferences", "of", "our", "customers.",
-    "As", "we", "continue", "to", "grow,", "we", "look", "forward", "to", "expanding", "our",
-    "range", "to", "include", "dry", "goods", "and", "more,", "while", "remaining", "committed",
-    "to", "quality,", "consistency,", "and", "trust."
-  ];
+  const aboutWords =
+    "At Rose, we bring authentic South Asian frozen fish, vegetables, snacks, and specialty foods to families across Canada — honoring tradition with trusted quality since the early 2000s.".split(" ");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,11 +68,14 @@ export default function HomePage() {
       if (aboutEl) {
         const rect = aboutEl.getBoundingClientRect();
         const windowHeight = window.innerHeight;
-        // Start revealing when the section top reaches 25% down the screen,
-        // and complete smoothly as the user scrolls through the section
-        const scrollStart = windowHeight * 0.25;
-        const scrollDistance = rect.height * 0.75;
-        const progress = Math.max(0, Math.min(1, (scrollStart - rect.top) / scrollDistance));
+        // Start revealing as the section enters the bottom of the screen (85% down),
+        // and finish completely (100%) when the section top reaches the navbar area (12% down)
+        const scrollStart = windowHeight * 0.85;
+        const scrollEnd = windowHeight * 0.12;
+        const progress = Math.max(
+          0,
+          Math.min(1, (scrollStart - rect.top) / (scrollStart - scrollEnd))
+        );
         setAboutScrollProgress(progress);
       }
     };
@@ -87,247 +92,7 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#eef5e6] min-h-screen flex flex-col font-sans text-on-surface antialiased selection:bg-[#204a1c] selection:text-white">
-      {/* Single Fixed Responsive Header with Smooth Transition on Scroll */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${scrolled
-            ? "bg-[#eef5e6]/95 backdrop-blur-md shadow-[0_4px_25px_rgba(0,0,0,0.12)] py-2 sm:py-2.5 border-b border-[#dbe8d2]"
-            : "bg-[#b5e253] text-[#6a9415] py-3 sm:py-3.5 shadow-md border-b border-[#9ecb3c]"
-          }`}
-      >
-        <div className="w-full px-4 sm:px-8 lg:px-12 flex items-center justify-between transition-all duration-500">
-          {/* Logo container adapting smoothly between scroll states */}
-          <Link
-            href="/"
-            className={`inline-flex items-center justify-center transition-all duration-500 hover:scale-105 ${scrolled
-                ? "bg-transparent p-0"
-                : "bg-white rounded-full px-4 py-1.5 shadow-sm"
-              }`}
-          >
-            <img
-              src="/images/rose-brand-logo-only.png"
-              alt="The Rose Brand"
-              className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-9 sm:h-10" : "h-7 sm:h-8"
-                }`}
-            />
-          </Link>
-
-          {/* Navigation Links with animated color and style transition */}
-          <nav className="flex items-center gap-5 sm:gap-7 lg:gap-8 text-[12px] lg:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-500">
-            {/* About Dropdown */}
-            <div className="relative group">
-              <a
-                href="#about"
-                className={`flex items-center gap-1 py-1 transition-colors duration-300 ${scrolled
-                    ? "text-[#1e4620] hover:text-[#0f2810]"
-                    : "text-[#6a9415]/90 hover:text-[#6a9415]"
-                  }`}
-              >
-                <span>ABOUT</span>
-                <span className="material-symbols-outlined text-[15px] opacity-80 group-hover:rotate-180 transition-transform">
-                  keyboard_arrow_down
-                </span>
-              </a>
-              <div className="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
-                <div
-                  className={`rounded-lg shadow-xl py-2 px-1 flex flex-col border transition-colors ${scrolled
-                      ? "bg-white border-[#dbe8d2] text-[#1e4620]"
-                      : "bg-[#b5e253] border-[#9ecb3c] text-[#6a9415]"
-                    }`}
-                >
-                  <a
-                    href="#about"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Our Story
-                  </a>
-                  <a
-                    href="#pillars"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Values &amp; Quality
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Products Mega-Menu Dropdown */}
-            <div
-              className="py-1"
-              onMouseEnter={() => setProductsOpen(true)}
-              onMouseLeave={() => setProductsOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setProductsOpen((prev) => !prev)}
-                className={`flex items-center gap-1 cursor-pointer py-1 font-semibold uppercase tracking-wider text-[12px] lg:text-[13px] transition-colors duration-300 ${scrolled
-                    ? "text-[#1e4620] hover:text-[#0f2810]"
-                    : "text-[#6a9415]/90 hover:text-[#6a9415]"
-                  }`}
-              >
-                <span>PRODUCTS</span>
-                <span
-                  className={`material-symbols-outlined text-[15px] opacity-80 transition-transform duration-200 ${productsOpen ? "rotate-180" : ""
-                    }`}
-                >
-                  keyboard_arrow_down
-                </span>
-              </button>
-
-              {/* Full-Width Mega Menu: Category Headings on Left, Image Preview on Right */}
-              <div
-                className={`fixed left-0 right-0 top-[54px] sm:top-[60px] z-50 bg-[#faf8f4] text-[#222222] shadow-[0_25px_45px_rgba(0,0,0,0.22)] border-t border-[#e2dcd2] transition-all duration-300 ${productsOpen
-                    ? "opacity-100 pointer-events-auto translate-y-0"
-                    : "opacity-0 pointer-events-none -translate-y-2"
-                  }`}
-                onMouseEnter={() => setProductsOpen(true)}
-                onMouseLeave={() => setProductsOpen(false)}
-              >
-                <div className="w-full max-w-[1360px] mx-auto px-6 sm:px-12 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  {/* Left Side: Category Headings (clean, bold list with interactive hover) */}
-                  <div className="lg:col-span-6 flex flex-col space-y-3">
-                    <span className="text-[11px] font-bold tracking-[0.25em] text-[#7fae1c] uppercase mb-1">
-                      OUR SPECIALTY COLLECTIONS
-                    </span>
-
-                    {productCategories.map((cat, idx) => {
-                      const isActive = activeCategory === idx;
-                      return (
-                        <a
-                          key={cat.id}
-                          href="#product-catalog"
-                          onMouseEnter={() => setActiveCategory(idx)}
-                          onClick={() => setProductsOpen(false)}
-                          className={`group flex items-center justify-between p-4 rounded-2xl transition-all duration-300 cursor-pointer border ${isActive
-                              ? "bg-white shadow-md border-[#cfdeca] text-[#7fae1c] translate-x-2"
-                              : "bg-transparent border-transparent hover:bg-white/60 text-[#444444]"
-                            }`}
-                        >
-                          <div>
-                            <h3
-                              className={`font-display text-[17px] sm:text-[19px] font-extrabold uppercase tracking-wide transition-colors ${isActive ? "text-[#7fae1c]" : "text-[#333333] group-hover:text-[#7fae1c]"
-                                }`}
-                            >
-                              {cat.title}
-                            </h3>
-                            <p className="text-[13px] text-[#666666] mt-0.5 font-normal">
-                              {cat.tagline}
-                            </p>
-                          </div>
-                          <span
-                            className={`material-symbols-outlined text-[20px] transition-all duration-300 ${isActive
-                                ? "text-[#7fae1c] translate-x-1"
-                                : "text-[#aaaaaa] group-hover:text-[#7fae1c] group-hover:translate-x-1"
-                              }`}
-                          >
-                            arrow_forward
-                          </span>
-                        </a>
-                      );
-                    })}
-                  </div>
-
-                  {/* Right Side: Image Preview & Description */}
-                  <div className="lg:col-span-6 w-full">
-                    <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden shadow-lg border border-[#e2dcce] bg-white group">
-                      <img
-                        src={productCategories[activeCategory].image}
-                        alt={productCategories[activeCategory].title}
-                        className="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
-                      <div className="absolute bottom-5 left-6 right-6 text-white">
-                        <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#6a9415] bg-[#b5e253] font-bold px-2.5 py-0.5 rounded-full mb-1.5 border border-white/20">
-                          {productCategories[activeCategory].title}
-                        </span>
-                        <p className="text-[14px] sm:text-[15px] font-medium text-white/95 leading-snug">
-                          {productCategories[activeCategory].desc}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Sustainability Dropdown */}
-            <div className="relative group hidden sm:block">
-              <a
-                href="#pillars"
-                className={`flex items-center gap-1 py-1 transition-colors duration-300 ${scrolled
-                    ? "text-[#1e4620] hover:text-[#0f2810]"
-                    : "text-[#6a9415]/90 hover:text-[#6a9415]"
-                  }`}
-              >
-                <span>SUSTAINABILITY</span>
-                <span className="material-symbols-outlined text-[15px] opacity-80 group-hover:rotate-180 transition-transform">
-                  keyboard_arrow_down
-                </span>
-              </a>
-              <div className="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
-                <div
-                  className={`rounded-lg shadow-xl py-2 px-1 flex flex-col border transition-colors ${scrolled
-                      ? "bg-white border-[#dbe8d2] text-[#1e4620]"
-                      : "bg-[#b5e253] border-[#9ecb3c] text-[#6a9415]"
-                    }`}
-                >
-                  <a
-                    href="#pillars"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Cold Chain
-                  </a>
-                  <a
-                    href="#pillars"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Source Integrity
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact Dropdown with arrow matching snapshot */}
-            <div className="relative group">
-              <a
-                href="#wholesale-inquiry"
-                className={`flex items-center gap-1 font-bold transition-all duration-300 ${scrolled
-                    ? "border border-[#1e4620]/30 px-3.5 py-1 rounded-full text-[#1e4620] hover:bg-[#1e4620] hover:text-white"
-                    : "border border-[#142d12]/30 px-3.5 py-1 rounded-full text-[#6a9415] hover:bg-[#142d12] hover:text-white"
-                  }`}
-              >
-                <span>CONTACT</span>
-                <span className="material-symbols-outlined text-[15px] opacity-80 group-hover:rotate-180 transition-transform">
-                  keyboard_arrow_down
-                </span>
-              </a>
-              <div className="absolute right-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
-                <div
-                  className={`rounded-lg shadow-xl py-2 px-1 flex flex-col border transition-colors ${scrolled
-                      ? "bg-white border-[#dbe8d2] text-[#1e4620]"
-                      : "bg-[#b5e253] border-[#9ecb3c] text-[#6a9415]"
-                    }`}
-                >
-                  <a
-                    href="#wholesale-inquiry"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Wholesale Inquiry
-                  </a>
-                  <a
-                    href="#wholesale-inquiry"
-                    className="text-[12px] px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/20 rounded transition-colors"
-                  >
-                    Export Team
-                  </a>
-                </div>
-              </div>
-            </div>
-          </nav>
-        </div>
-      </header>
-
-      {/* Spacer so hero content is not obscured by the fixed top navbar */}
-      <div className="w-full h-14 md:h-16 bg-[#b5e253]" />
+      <Navbar />
 
       {/* ========================================================= */}
       {/* SECTION 1: HERO SECTION MATCHING REFERENCE DESIGN         */}
@@ -360,7 +125,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 2: ABOUT ROSE — WITH EXTENDED SPLIT BACKGROUND    */}
+      {/* SECTION 2: ABOUT ROSE â€” WITH EXTENDED SPLIT BACKGROUND    */}
       {/* ========================================================= */}
       <section className="relative w-full overflow-hidden" id="about">
         {/* Full 50/50 Dual-Tone Background covering the whole screen width */}
@@ -372,8 +137,8 @@ export default function HomePage() {
         {/* 2-Column Grid Aligned Directly with the 50/50 Background Split */}
         <div className="relative z-10 w-full min-h-[90vh] flex items-center">
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 items-center">
-            {/* Left 50% Column: Image placed comfortably centered/towards the left inside the light green side */}
-            <div className="w-full flex justify-center lg:justify-center px-6 sm:px-10 lg:pl-12 lg:pr-10 py-16 lg:py-24">
+            {/* Left 50% Column: Image (hidden on mobile, visible on tablet/desktop) */}
+            <div className="hidden sm:flex w-full justify-center lg:justify-center px-6 sm:px-10 lg:pl-12 lg:pr-10 py-16 lg:py-24">
               <div className="relative w-full max-w-[460px] aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_25px_50px_rgba(0,0,0,0.15)] border-2 border-white/60 bg-gradient-to-br from-[#c2ea66] to-[#a2d43d] group">
                 <img
                   src="/images/hero-fish.webp"
@@ -385,9 +150,9 @@ export default function HomePage() {
 
             {/* Right 50% Column: Text placed safely on the light side with clear left margin */}
             <div className="w-full flex flex-col justify-center px-6 sm:px-12 lg:pl-16 lg:pr-20 py-16 lg:py-24 max-w-[680px]">
-              <div className="flex items-center gap-2 mb-4">
-                <span className="h-0.5 w-8 bg-[#8cbd24]" />
-                <span className="text-[12px] font-bold text-[#6a9415] tracking-widest uppercase">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-1 w-10 bg-[#8cbd24] rounded-full" />
+                <span className="text-[18px] sm:text-[22px] font-extrabold text-[#6a9415] tracking-widest uppercase">
                   ABOUT ROSE
                 </span>
               </div>
@@ -400,7 +165,7 @@ export default function HomePage() {
                     color: aboutScrollProgress > 0.15 ? "#7fae1c" : "#b0c48e",
                   }}
                 >
-                  Quality You Trust.
+                  Born from tradition.
                 </span>{" "}
                 <span
                   className="transition-colors duration-300"
@@ -408,16 +173,14 @@ export default function HomePage() {
                     color: aboutScrollProgress > 0.3 ? "#7fae1c" : "#b0c48e",
                   }}
                 >
-                  Products You Love.
+                  Built on quality.
                 </span>
               </h2>
 
-              {/* Word-by-Word Scroll Faded Color Animation (Medium Size in light green palette) */}
-              <p className="text-[17px] sm:text-[19px] leading-[1.8] font-medium select-none">
+              {/* Word-by-Word Scroll Faded Color Animation (3-line summary) */}
+              <p className="text-[17px] sm:text-[19px] leading-[1.8] font-medium select-none line-clamp-3">
                 {aboutWords.map((word, index) => {
-                  // Fraction point where this word activates
                   const wordProgressThreshold = index / aboutWords.length;
-                  // If scrolled past threshold, word has rich solid light green color; otherwise it is faded
                   const isColored = aboutScrollProgress >= wordProgressThreshold;
 
                   return (
@@ -434,93 +197,89 @@ export default function HomePage() {
                   );
                 })}
               </p>
+
+              <div className="mt-8">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#b5e253] hover:bg-[#a3d43d] text-[#1e4620] font-bold text-[14px] uppercase tracking-wider px-6 py-3 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <span>About Us</span>
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 2B: DEDICATED STATISTICS & METRICS SHOWCASE PAGE  */}
+      {/* SECTION 2B: WHAT WE OFFER â€” HOVER-REVEAL CARDS            */}
       {/* ========================================================= */}
-      <section className="w-full min-h-[70vh] py-20 lg:py-24 bg-[#eef5e6] border-t border-[#dce8d3] flex items-center" id="statistics">
-        <div className="max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14">
+      <section className="w-full py-20 lg:py-24 bg-[#eef5e6] border-t border-[#dce8d3]" id="what-we-offer">
+        <div className="max-w-[1200px] w-full mx-auto px-6 sm:px-10 lg:px-14">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[12px] font-bold text-[#7fae1c] uppercase tracking-widest block mb-1">
-              PROVEN TRACK RECORD
+              WHO WE ARE
             </span>
             <h2 className="font-display text-[32px] sm:text-[40px] font-extrabold text-[#6a9415] tracking-tight">
-              Our Journey in Numbers
+              What We Offer
             </h2>
-            <p className="text-[15px] text-[#3c5637] mt-2">
-              Over a decade of cold-chain excellence, nation-wide distribution, and verified standards.
+            <p className="text-[15px] sm:text-[16px] text-[#3c5637] mt-2 leading-relaxed">
+              At Rose, we bring together a range of products that make it easy to cook and enjoy authentic meals at home.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-8 rounded-3xl flex flex-col justify-between shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-[#e1edd8] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-6">
-                <span className="material-symbols-outlined text-[28px]">history_toggle_off</span>
-              </div>
-              <div>
-                <span className="font-display text-[44px] font-extrabold text-[#6a9415] block leading-none mb-2">
-                  2013
-                </span>
-                <span className="text-[13px] font-bold text-[#7fae1c] uppercase tracking-wider block">
-                  Established Since
-                </span>
-                <p className="text-[13px] text-[#617c5b] mt-1">
-                  Over 10+ continuous years supplying premium South Asian food products.
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              className="d_card group"
+              style={{ ["--card-bg" as string]: "url('/images/offer-frozen-fish.jpg')" }}
+            >
+              <div className="d_card_content">
+                <h3 className="d_card_heading font-display text-[22px] font-extrabold tracking-wide text-white drop-shadow">
+                  Frozen Fish
+                </h3>
+                <p className="text-[15px] italic leading-relaxed text-white/95">
+                  Carefully selected and frozen to keep their freshness and flavour, ready for your favourite curries, fries, and traditional recipes.
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-3xl flex flex-col justify-between shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-[#e1edd8] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-6">
-                <span className="material-symbols-outlined text-[28px]">public</span>
-              </div>
-              <div>
-                <span className="font-display text-[30px] font-extrabold text-[#6a9415] block leading-tight mb-2">
-                  Coast to Coast
-                </span>
-                <span className="text-[13px] font-bold text-[#7fae1c] uppercase tracking-wider block">
-                  Canada Wide
-                </span>
-                <p className="text-[13px] text-[#617c5b] mt-1">
-                  Serving diverse communities and supermarkets across all Canadian provinces.
+            <div
+              className="d_card group"
+              style={{ ["--card-bg" as string]: "url('/images/offer-frozen-vegetables.jpg')" }}
+            >
+              <div className="d_card_content">
+                <h3 className="d_card_heading font-display text-[22px] font-extrabold tracking-wide text-white drop-shadow">
+                  Frozen Vegetables
+                </h3>
+                <p className="text-[15px] italic leading-relaxed text-white/95">
+                  Convenient, high-quality vegetables, including varieties that can be hard to find in regular grocery stores.
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-3xl flex flex-col justify-between shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-[#e1edd8] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-6">
-                <span className="material-symbols-outlined text-[28px]">award_star</span>
-              </div>
-              <div>
-                <span className="font-display text-[44px] font-extrabold text-[#6a9415] block leading-none mb-2">
-                  100%
-                </span>
-                <span className="text-[13px] font-bold text-[#7fae1c] uppercase tracking-wider block">
-                  Quality Standards
-                </span>
-                <p className="text-[13px] text-[#617c5b] mt-1">
-                  Hygienically blast frozen and rigorously tested for Canadian CFIA conformity.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl flex flex-col justify-between shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-[#e1edd8] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-6">
-                <span className="material-symbols-outlined text-[28px]">inventory_2</span>
-              </div>
-              <div>
-                <span className="font-display text-[44px] font-extrabold text-[#6a9415] block leading-none mb-2">
-                  B2B
-                </span>
-                <span className="text-[13px] font-bold text-[#7fae1c] uppercase tracking-wider block">
-                  Wholesale &amp; Distribution
-                </span>
-                <p className="text-[13px] text-[#617c5b] mt-1">
-                  Dedicated volume supply, pallet orders, and direct store delivery.
+            <div
+              className="d_card group"
+              style={{ ["--card-bg" as string]: "url('/images/offer-snacks.jpg')" }}
+            >
+              <div className="d_card_content">
+                <h3 className="d_card_heading font-display text-[22px] font-extrabold tracking-wide text-white drop-shadow">
+                  Snacks
+                </h3>
+                <p className="text-[15px] italic leading-relaxed text-white/95">
+                  Familiar treats and savoury bites for tea time, gatherings, and everyday cravings.
                 </p>
               </div>
             </div>
@@ -529,433 +288,253 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 3: VISION & MISSION                               */}
+      {/* SECTION 3: STICKY STACKING CARDS (VISION, MISSION, VALUES) */}
       {/* ========================================================= */}
-      <section className="w-full py-20 bg-[#eff6e6]">
-        <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[12px] font-bold text-[#7fae1c] uppercase tracking-widest">
-              Corporate Principles
-            </span>
-            <h2 className="font-display text-[34px] font-bold text-[#6a9415] mt-1">
-              Our Core Commitment
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Vision Card */}
-            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm flex flex-col justify-between border border-[#d9e7d3]">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#e9f0e1] flex items-center justify-center text-[#7fae1c] mb-4">
-                  <span
-                    className="material-symbols-outlined text-[28px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    visibility
-                  </span>
-                </div>
-                <span className="text-[12px] font-bold text-[#446744] uppercase tracking-wider">
-                  Strategic Outlook
-                </span>
-                <h3 className="font-display text-[24px] font-bold text-[#6a9415] mt-1 mb-3">
-                  OUR VISION
-                </h3>
-                <p className="text-[17px] text-[#3c5637] italic leading-relaxed">
-                  “To be a trusted name in food distribution, recognized for quality, variety, and reliability.”
-                </p>
-              </div>
-              <div className="mt-8 pt-4 flex items-center gap-2 text-[#446744] text-[13px] font-semibold border-t border-[#edf4e8]">
-                <span className="material-symbols-outlined text-[18px]">verified</span>
-                <span>Uncompromising Institutional Quality</span>
-              </div>
-            </div>
-
-            {/* Mission Card */}
-            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm flex flex-col justify-between border border-[#d9e7d3]">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-[#e9f0e1] flex items-center justify-center text-[#7fae1c] mb-4">
-                  <span
-                    className="material-symbols-outlined text-[28px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    flag
-                  </span>
-                </div>
-                <span className="text-[12px] font-bold text-[#446744] uppercase tracking-wider">
-                  Our Daily Mandate
-                </span>
-                <h3 className="font-display text-[24px] font-bold text-[#6a9415] mt-1 mb-3">
-                  OUR MISSION
-                </h3>
-                <p className="text-[17px] text-[#3c5637] italic leading-relaxed">
-                  “To deliver quality products, expand consumer choice, and build lasting relationships with our customers and partners.”
-                </p>
-              </div>
-              <div className="mt-8 pt-4 flex items-center gap-2 text-[#446744] text-[13px] font-semibold border-t border-[#edf4e8]">
-                <span className="material-symbols-outlined text-[18px]">handshake</span>
-                <span>Cultivating Enduring Commercial Partnerships</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 4: PRODUCT CATEGORIES                             */}
-      {/* ========================================================= */}
-      <section className="w-full py-24 bg-[#f4fcec]" id="product-catalog">
-        <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
-            <div>
-              <span className="text-[12px] font-bold text-[#7fae1c] uppercase tracking-widest">
-                Wholesale Catalog
-              </span>
-              <h2 className="font-display text-[34px] md:text-[40px] font-bold text-[#6a9415] mt-1">
-                Featured Product Categories
+      <div className="relative w-full">
+        {/* SLIDE 1: OUR VISION */}
+        <section
+          id="vision"
+          className="md:sticky md:top-0 z-10 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#d62839] via-[#c91f30] to-[#a81827] text-white flex items-center overflow-hidden"
+        >
+          <div className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#b5e253]/18 blur-3xl" />
+          <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-[44px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight leading-[1.05] text-white mb-5">
+                Our Vision
               </h2>
-              <p className="text-[16px] text-[#3c5637] mt-2 max-w-2xl leading-relaxed">
-                Sourced responsibly and distributed with cold-chain precision to commercial supermarkets, ethnic grocers, and institutional food service providers.
+              <p className="text-[20px] sm:text-[24px] font-bold text-[#b5e253] leading-snug mb-7">
+                To bring the world&apos;s flavours to every Canadian table.
               </p>
-            </div>
-            <div className="inline-flex bg-[#e9f0e1] p-1 rounded-xl w-fit">
-              <span className="text-[12px] font-semibold px-4 py-1.5 rounded-lg bg-white text-[#6a9415] shadow-sm">
-                Standard Wholesale Matrix
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-12">
-            {/* Category 1: Freshwater Fish */}
-            <div className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-[#e1edd8] flex flex-col lg:flex-row items-center gap-8">
-              <div className="lg:w-5/12 flex flex-col space-y-3">
-                <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3 py-1 rounded-full w-fit">
-                  <span className="material-symbols-outlined text-[16px]">set_meal</span>
-                  <span className="text-[12px] font-bold uppercase">Category 01 • Cold-Chain</span>
-                </div>
-                <h3 className="font-display text-[28px] font-bold text-[#6a9415]">Freshwater Fish</h3>
-                <p className="text-[15px] text-[#3c5637] leading-relaxed">
-                  Finest collection of freshwater fish sourced exclusively from Bangladesh and Myanmar. Includes Ayer, Ayre, Boal, Bata, Batashi, and whole fish selections flash-frozen for peak ocean freshness.
+              <div className="space-y-5 text-[16px] sm:text-[17.5px] text-white/90 leading-[1.8] max-w-2xl">
+                <p>
+                  Canada is one of the most diverse countries in the world, home to people from every corner of the globe. We believe every family deserves access to food that feels like home, and every Canadian deserves the chance to discover new flavours from other cultures.
                 </p>
-                <div className="py-2 flex flex-wrap gap-2">
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">IQF Grade A</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">10kg Master Carton</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Sub-Zero Storage</span>
-                </div>
-                <div className="pt-2">
-                  <a
-                    className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#7fae1c] hover:text-[#183915] transition-colors"
-                    href="#wholesale-inquiry"
-                  >
-                    View Full Fish Specifications • Wholesale Request
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
-              <div className="lg:w-7/12 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-                <div className="flex flex-col items-center bg-[#eff6e6] p-4 rounded-2xl text-center border border-[#e1edd8]">
-                  <div className="w-32 h-32 rounded-full overflow-hidden shadow-sm mb-3 bg-[#e9f0e1]">
-                    <img
-                      className="w-full h-full object-cover"
-                      alt="Ayer & Ayre"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb7GnAacFznllYV6UJtrQpi-fmLmwNf194UpGPSgdCVRmWwz-_sc9R6-BraZg-mf9TRTD5LEsrINTKn4mGw-SI3YbMRkreeXXst7cK18AEWTX0KV-hAxSuuxnMBQyy_MOdN6fL3RdvdbFLFKg-Q1M4kZttEyDxE7R4dF0XJh7GFLVw2fA5ElITh02vw2DvNJ3bHcJmrqTJAVzE63NR-BbPE1--gd0d3mhbFpTSObkj"
-                    />
-                  </div>
-                  <span className="font-display font-semibold text-[17px] text-[#6a9415]">Ayer &amp; Ayre</span>
-                  <span className="text-[13px] text-[#4e6749]">Whole &amp; Steak Cut</span>
-                </div>
-                <div className="flex flex-col items-center bg-[#eff6e6] p-4 rounded-2xl text-center border border-[#e1edd8]">
-                  <div className="w-32 h-32 rounded-full overflow-hidden shadow-sm mb-3 bg-[#e9f0e1]">
-                    <img
-                      className="w-full h-full object-cover"
-                      alt="Boal Fish"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh63dc96u-ln-JpIlL1eF8rFVmDWKP3QLfgdSSRfzHDb8jfdyNfdiCWEb7fcOI0j9wtew0Mz0_K1N5Fb9JtKdzT3IqfWoD-2iTPLANw_Dfadh1JnHIpajlFAZwpUwbfC7Qq24Uef9JVlnOLK8oej7vBGMPGHincDneVqwVRDZkhjl4QpE2xkVQaDJmgrHHVqYeRhM_YxHHZ0jGg9t9RPQNAkdKWtwnepXmQbPBuGuC"
-                    />
-                  </div>
-                  <span className="font-display font-semibold text-[17px] text-[#6a9415]">Boal Fish</span>
-                  <span className="text-[13px] text-[#4e6749]">Block &amp; Individually Packed</span>
-                </div>
-                <div className="flex flex-col items-center bg-[#eff6e6] p-4 rounded-2xl text-center border border-[#e1edd8]">
-                  <div className="w-32 h-32 rounded-full overflow-hidden shadow-sm mb-3 bg-[#e9f0e1]">
-                    <img
-                      className="w-full h-full object-cover"
-                      alt="Bata & Batashi"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY64TcvcqxZUsnqXTAPnVSuBmfP5TWPvScbKKbIXefO6FTMkkPaX3K8FXK9g4dLjPkTaRb5njY01a6bORpGdnp6mKjC-SzE9JXi0tZqL8gxhoiYWKiogPQ5MXkDjQZ08hSrbBVaIOvRvJz3mm9emXr6fEW3r_U4_dWW0Gh7IJpL_k7H129J3mYGkmnLqD1qcoYtaXB8IeUYo2sxFn9qTIb65KeY1-opWBsBEwn03cC"
-                    />
-                  </div>
-                  <span className="font-display font-semibold text-[17px] text-[#6a9415]">Bata &amp; Batashi</span>
-                  <span className="text-[13px] text-[#4e6749]">IQF Cleaned Packs</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Category 2: Frozen Vegetables & Produce */}
-            <div className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-[#e1edd8] flex flex-col lg:flex-row items-center gap-8">
-              <div className="lg:w-5/12 flex flex-col space-y-3">
-                <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3 py-1 rounded-full w-fit">
-                  <span className="material-symbols-outlined text-[16px]">eco</span>
-                  <span className="text-[12px] font-bold uppercase">Category 02 • Farm Fresh</span>
-                </div>
-                <h3 className="font-display text-[28px] font-bold text-[#6a9415]">Frozen Vegetables &amp; Produce</h3>
-                <p className="text-[15px] text-[#3c5637] leading-relaxed">
-                  Farm-fresh, pesticide-free vegetables harvested at peak ripeness and immediately flash-frozen. Featuring indigenous staples like Amra, Pui Shak, Potol, sliced green jackfruit, and edamame-style beans.
+                <p>
+                  Our vision is to grow Rose into a trusted, diverse food brand that connects communities through authentic products, consistent quality, and respect for the traditions behind every dish. We want Rose to be the name people look for when they want food that&apos;s real, reliable, and full of flavour.
                 </p>
-                <div className="py-2 flex flex-wrap gap-2">
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Pesticide Free</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Retains Cellular Crispness</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Food Service Bulk Packs</span>
-                </div>
-                <div className="pt-2">
-                  <a
-                    className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#7fae1c] hover:text-[#183915] transition-colors"
-                    href="#wholesale-inquiry"
-                  >
-                    View Produce Specifications • Inquire Availability
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
-              <div className="lg:w-7/12 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Amra & Roots"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDez6F0CVL_2_4kBD5MiaasDS62v70vP8fyM_c6BHJxj4M6wRVGCphLtqUkgKh0pqEvo-jl94I8MNxsGqjrNOMylI_HrJg-tUgTHRIJ9qh2tVNzyGqbex2SvQXYI9YsGFDsbei5f1MF1SdiCzGmGp6oM0SLEArd4xkPr2a2q5EthH4I0srtF16VbJ4qZqI6QtTevFkwGJvHpUyIP887SwNa5HjiP8aiURZit8oUUFE"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Amra &amp; Roots</span>
-                    <span className="block text-[13px] text-[#4e6749]">Natural Vitamin Rich</span>
-                  </div>
-                </div>
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Pui Shak Greens"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB38hixOT4OdDoU-PXXBuuO2yolUrztnZ8RqwMLJWfcWQCfL4xblgD04C-gV_oDDTXJrzUPU-bZqMyP7F9jOlNE4zgz52x46jaBs4VnrmWhLRs4hgq6zbfv9M29Ak8jFih2oY0MZhyHItusrdpm2Fe-bmk1RV_uudtz7DyXUPvhIxD4-empudbAOiYXY6Bh2fVjrZqtQISybV70fSBckeJHrwnNo5Ds9TcHZoREwfAp"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Pui Shak Greens</span>
-                    <span className="block text-[13px] text-[#4e6749]">Flash-Frozen Bunches</span>
-                  </div>
-                </div>
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Potol & Gourds"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaBR0OlLHEnmRPhfI0lPy9pCu_C9l1y17tAO4P7sX-UYBqCHzxGiMJt5ZgzBBYO8BKXBaO7bWeHVCAHMs9ba73-w_G0xg2vDXiOYYCwnae-xn8VV3H1183fpoekBaF4ggcF9cfUdUYgjxXeaUVEBhjcBhpSW4yn4tJqjr31AhHH2Fg7rK_BhpPl2nK4-gyw82q37fftam8fLWMsager4sTEX-G1n_sSZyplt7tchUF"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Potol &amp; Gourds</span>
-                    <span className="block text-[13px] text-[#4e6749]">Pesticide-Free Certified</span>
-                  </div>
-                </div>
               </div>
             </div>
 
-            {/* Category 3: Authentic Snacks & Bakery */}
-            <div className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-[#e1edd8] flex flex-col lg:flex-row items-center gap-8">
-              <div className="lg:w-5/12 flex flex-col space-y-3">
-                <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3 py-1 rounded-full w-fit">
-                  <span className="material-symbols-outlined text-[16px]">bakery_dining</span>
-                  <span className="text-[12px] font-bold uppercase">Category 03 • Heritage Prep</span>
-                </div>
-                <h3 className="font-display text-[28px] font-bold text-[#6a9415]">Authentic Snacks &amp; Bakery</h3>
-                <p className="text-[15px] text-[#3c5637] leading-relaxed">
-                  Handcrafted frozen snack lines embodying traditional culinary heritage. Featuring multi-layered porota, crisp singaras, spiced aloo puri, and authentic vegetable samosas ready for deep fry or commercial convection ovens.
-                </p>
-                <div className="py-2 flex flex-wrap gap-2">
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Crispy Paratha Layers</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">Traditional Spices</span>
-                  <span className="bg-[#e9f0e1] text-[#6a9415] text-[12px] font-semibold px-2.5 py-1 rounded-md">High Retail Turnover</span>
-                </div>
-                <div className="pt-2">
-                  <a
-                    className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#7fae1c] hover:text-[#183915] transition-colors"
-                    href="#wholesale-inquiry"
-                  >
-                    View Snacks Catalog • Wholesale Packs
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
-              <div className="lg:w-7/12 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Handcrafted Porota"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxrid4Ha8FvSZmWah7LmXFZaFpzhVfIu6GKNps_nR3bFbhnYPB1KDsBAOSmpS9LhYGNGb-SdpzbVggSGs5ZqmUyz0HEgHN2p94UJnlfdK137JvarX5NEYu4ezu57ZMi9zj4KAidEXR69wtk4MKu32o387zaAFgQjCDh1f8PGFDjg4lELAPlleNU4RXv6lPu6GQySSHz6LORvREb_spIUfWlpuhcuNm6_rnkrY5mRFi"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Handcrafted Porota</span>
-                    <span className="block text-[13px] text-[#4e6749]">Layered Flaky Flatbread</span>
-                  </div>
-                </div>
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Crispy Singaras"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoNJiJiA7D3IEkQ6wVWhi4kBQ81pdNpex4n5bYxDcu2GECJqijrJMEu3nbazWIJSK-BWoJ0pVHJT_dNnc9HOH9fFZBwaarcCjpixxEwbD0sABos5paxJMqmnJZM2HTtyh_MFqPGObT7x6iMwdlqPJgvCE0TeymVA7HqF5qxxixLDRa_ySSa79WL4MiH6P5KH3GQRKYHCOnAj10uVRa8zs91HfcVTL9XYIj2ElO5bcd"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Crispy Singaras</span>
-                    <span className="block text-[13px] text-[#4e6749]">Authentic Potato Filling</span>
-                  </div>
-                </div>
-                <div className="overflow-hidden rounded-2xl bg-[#eff6e6] flex flex-col shadow-sm border border-[#e1edd8]">
-                  <img
-                    className="w-full h-36 object-cover"
-                    alt="Aloo Puri & Rolls"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNUbZza1EL60nx9TwruSX2Fm7nNSuyHYUPtgtnM_JCLuhF8iDkL4PYVJ_fDmLCk77ihsNV--lOJRSJFxsjAJZrS4Q1y6V4Dj7KfoSNLmHJedptEP-xZ6oJACMVcr271ISpzMcQPl9J2bCHPNhZkH8lPf98PT4IFgOY-aXDR34kuAVjo7CgaUs4dlA09kJWm7HvN4BjaAFznwkbmxMoKeXZKQnVhENJUb5o660vmMew"
-                  />
-                  <div className="p-3 text-center">
-                    <span className="font-display font-semibold text-[17px] text-[#6a9415]">Aloo Puri &amp; Rolls</span>
-                    <span className="block text-[13px] text-[#4e6749]">Ready to Fry Bulk</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 2-Column Split: Sweets & Grains */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Category 4: Traditional Sweets */}
-              <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-[#e1edd8] flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3 py-1 rounded-full w-fit mb-3">
-                    <span className="material-symbols-outlined text-[16px]">icecream</span>
-                    <span className="text-[12px] font-bold uppercase">Category 04 • Sweets</span>
-                  </div>
-                  <h3 className="font-display text-[26px] font-bold text-[#6a9415]">Traditional Sweets &amp; Dairy</h3>
-                  <p className="text-[15px] text-[#3c5637] mt-2 leading-relaxed">
-                    Authentic celebratory sweets, rich curd, traditional mishti doi, and festive dairy delights crafted with pure ingredients and heritage craftsmanship.
-                  </p>
-                  <div className="mt-4 overflow-hidden rounded-2xl bg-[#eff6e6]">
-                    <img
-                      className="w-full h-44 object-cover"
-                      alt="Traditional Sweets Mishti Doi"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ssgkTOhfZQ31mhwk38RWCFNNsnVzLA5sP9-302nL710t3yEQZxfkcn4auSidNDtxWz3DcUv3cOmFtXPAdUhcA7cfA8aBxaCoGXwCq1_m2WlTnlC3PztV43p8OlkK6tNTnUkn0PGasugvzYuLmhZnrFDb2sbxdWIVeJkzat_ZrzUlf1mWst9kzMCneMHk2PN630zaCgK7LTuU0MQ_c4wbI64Ewi8Acv-M5FBBwxro"
-                    />
-                  </div>
-                </div>
-                <div className="pt-4 flex items-center justify-between border-t border-[#edf4e8] mt-4">
-                  <span className="text-[12px] text-[#4e6749] font-semibold">Frozen &amp; Chilled Logistics</span>
-                  <a
-                    className="inline-flex items-center gap-1 text-[14px] font-bold text-[#7fae1c] hover:text-[#183915]"
-                    href="#wholesale-inquiry"
-                  >
-                    Inquire Sweets Catalog
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Category 5: Grains & Dry Foods */}
-              <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-[#e1edd8] flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3 py-1 rounded-full w-fit mb-3">
-                    <span className="material-symbols-outlined text-[16px]">grain</span>
-                    <span className="text-[12px] font-bold uppercase">Category 05 • Staples</span>
-                  </div>
-                  <h3 className="font-display text-[26px] font-bold text-[#6a9415]">Grains &amp; Dry Foods</h3>
-                  <p className="text-[15px] text-[#3c5637] mt-2 leading-relaxed">
-                    Nutritious staple grains sourced direct: aromatic Kalijira aromatic rice, whole and split hearty lentils, authentic bakery toasts, and specialty dry spice mixes.
-                  </p>
-                  <div className="mt-4 overflow-hidden rounded-2xl bg-[#eff6e6]">
-                    <img
-                      className="w-full h-44 object-cover"
-                      alt="Grains & Dry Foods"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuD16TKJagZDmHJyFZZVi5Vn0z2nnDV3zGaGKi5No-By5To-XTKIn1RibRnLuzrGchYqmSMcq2jvbSVyEyWN_xY0kaOrvjuA91jtCG5nyl72E7GTYVwUbIgZYMHZsTFQRRe7beyY_pZHHz1idTGjV7dCT7Qmmet8tqKsW-KhEU01Uq2NVYTkhQPLHeKobtZgN7AMxJME1JUULqL-1mlo3cVAaalm4QDET58nWZakUX5Y"
-                    />
-                  </div>
-                </div>
-                <div className="pt-4 flex items-center justify-between border-t border-[#edf4e8] mt-4">
-                  <span className="text-[12px] text-[#4e6749] font-semibold">Bulk Sacks &amp; Consumer Packs</span>
-                  <a
-                    className="inline-flex items-center gap-1 text-[14px] font-bold text-[#7fae1c] hover:text-[#183915]"
-                    href="#wholesale-inquiry"
-                  >
-                    Inquire Grain Specs
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] max-h-[68vh] rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-white/15 group">
+                <img
+                  src="/images/hero-fish.webp"
+                  alt="Our Vision — authentic Rose Brand foods"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        {/* SLIDE 2: OUR MISSION */}
+        <section
+          id="mission"
+          className="md:sticky md:top-0 z-20 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0f6b5c] via-[#135c50] to-[#1e4620] text-white flex items-center overflow-hidden rounded-t-[24px] sm:rounded-t-[36px] shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
+        >
+          <div className="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#b5e253]/15 blur-3xl" />
+          <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-[44px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight leading-[1.05] text-white mb-5">
+                Our Mission
+              </h2>
+              <p className="text-[20px] sm:text-[24px] font-bold text-[#b5e253] leading-snug mb-4">
+                Quality you can taste. Trust you can count on.
+              </p>
+              <p className="text-[16px] text-white/90 mb-8 leading-relaxed max-w-2xl">
+                Our mission guides everything we do, from the suppliers we choose to the products we put on shelves:
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 border-t border-white/20 pt-8">
+                <div className="border-l-4 border-[#b5e253] pl-4">
+                  <h3 className="font-display text-[18px] font-bold text-white mb-1">Careful sourcing</h3>
+                  <p className="text-[14.5px] text-white/85 leading-relaxed">
+                    We partner with suppliers who share our commitment to quality, freshness, and authenticity.
+                  </p>
+                </div>
+                <div className="border-l-4 border-[#b5e253] pl-4">
+                  <h3 className="font-display text-[18px] font-bold text-white mb-1">Thoughtful selection</h3>
+                  <p className="text-[14.5px] text-white/85 leading-relaxed">
+                    Every product is chosen to meet the standards our customers have trusted for over two decades.
+                  </p>
+                </div>
+                <div className="border-l-4 border-[#b5e253] pl-4">
+                  <h3 className="font-display text-[18px] font-bold text-white mb-1">Reliable distribution</h3>
+                  <p className="text-[14.5px] text-white/85 leading-relaxed">
+                    We work to make sure Rose products reach stores and kitchens across Canada in excellent condition, ready to enjoy.
+                  </p>
+                </div>
+                <div className="border-l-4 border-[#b5e253] pl-4">
+                  <h3 className="font-display text-[18px] font-bold text-white mb-1">Continuous growth</h3>
+                  <p className="text-[14.5px] text-white/85 leading-relaxed">
+                    We keep expanding our selection so we can bring more of the flavours our customers love.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] max-h-[68vh] rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-white/15 group">
+                <img
+                  src="/images/offer-frozen-fish.jpg"
+                  alt="Our Mission — quality frozen fish sourcing"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SLIDE 3: OUR VALUES */}
+        <section
+          id="values"
+          className="md:sticky md:top-0 z-30 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#c91f30] via-[#d62839] to-[#a81827] text-white flex items-center overflow-hidden rounded-t-[24px] sm:rounded-t-[36px] shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
+        >
+          <div className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#13b095]/22 blur-3xl" />
+          <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-[44px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight leading-[1.05] text-white mb-10">
+                Our Values
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 border-t border-white/20 pt-8">
+                <div>
+                  <h3 className="font-display text-[20px] font-extrabold text-[#b5e253] mb-1.5">Tradition</h3>
+                  <p className="text-[14.5px] text-white/90 leading-relaxed">
+                    We honour the recipes, ingredients, and food cultures that have been passed down through generations.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-display text-[20px] font-extrabold text-[#b5e253] mb-1.5">Quality</h3>
+                  <p className="text-[14.5px] text-white/90 leading-relaxed">
+                    We never cut corners. If a product doesn&apos;t meet our standards, it doesn&apos;t carry our name.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-display text-[20px] font-extrabold text-[#b5e253] mb-1.5">Trust</h3>
+                  <p className="text-[14.5px] text-white/90 leading-relaxed">
+                    Our customers rely on us to deliver the same great quality every time, and we take that responsibility seriously.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-display text-[20px] font-extrabold text-[#b5e253] mb-1.5">Community</h3>
+                  <p className="text-[14.5px] text-white/90 leading-relaxed">
+                    Food brings people together. We&apos;re proud to serve communities across Canada and to be part of their celebrations, traditions, and daily lives.
+                  </p>
+                </div>
+                <div className="sm:col-span-2">
+                  <h3 className="font-display text-[20px] font-extrabold text-[#b5e253] mb-1.5">Growth</h3>
+                  <p className="text-[14.5px] text-white/90 leading-relaxed">
+                    We&apos;re always looking for new ways to serve our customers better, with more products, more variety, and more flavours.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] max-h-[68vh] rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-white/15 group">
+                <img
+                  src="/images/offer-snacks.jpg"
+                  alt="Our Values — traditional South Asian foods"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
       {/* ========================================================= */}
       {/* SECTION 5: WHY PARTNER WITH THE ROSE BRAND                */}
       {/* ========================================================= */}
-      <section className="w-full py-24 bg-[#eff6e6]" id="pillars">
+      <section className="w-full py-24 lg:py-28 bg-[#eff6e6] border-t border-[#dce8d3]" id="pillars">
         <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-[12px] font-bold text-[#7fae1c] uppercase tracking-widest">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block text-[11px] font-extrabold text-[#1e4620] bg-[#b5e253] px-4 py-1.5 rounded-full uppercase tracking-[0.22em] shadow-xs mb-4">
               Commercial Excellence
             </span>
-            <h2 className="font-display text-[34px] md:text-[40px] font-bold text-[#6a9415] mt-1">
+            <h2 className="font-display text-[36px] md:text-[46px] font-extrabold text-[#6a9415] tracking-tight leading-tight">
               Why Partner With The Rose Brand
             </h2>
-            <p className="text-[17px] text-[#3c5637] mt-2 leading-relaxed">
+            <p className="text-[16px] sm:text-[17px] text-[#3c5637] mt-3 leading-relaxed">
               From international harvest terminals to supermarket display freezers, we deliver continuity, regulatory certitude, and customer-first support.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
             {/* Pillar 1 */}
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm flex flex-col justify-between border border-[#d9e7d3]">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-5">
-                  <span className="material-symbols-outlined text-[32px]">severe_cold</span>
+            <div className="group relative overflow-hidden bg-white p-8 md:p-10 rounded-[28px] shadow-[0_10px_30px_rgba(30,70,32,0.06)] border border-[#dce8d3] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,70,32,0.14)] hover:border-[#b5e253]">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#b5e253] via-[#7fae1c] to-[#0f6b5c] opacity-80 group-hover:h-2 transition-all duration-300" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-5 right-6 font-display text-[56px] font-black leading-none text-[#6a9415]/[0.08] group-hover:text-[#6a9415]/[0.14] transition-colors"
+              >
+                01
+              </span>
+              <div className="relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#b5e253] to-[#7fae1c] flex items-center justify-center text-[#1e4620] shadow-md mb-6 transition-transform duration-300 group-hover:scale-110">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+                  </svg>
                 </div>
-                <h3 className="font-display font-bold text-[20px] text-[#6a9415] mb-3">
+                <h3 className="font-display font-extrabold text-[22px] text-[#1e4620] leading-snug mb-3 group-hover:text-[#6a9415] transition-colors">
                   Direct Import &amp; Cold-Chain Control
                 </h3>
                 <p className="text-[15px] text-[#3c5637] leading-relaxed">
                   Every shipment is monitored with real-time temperature telematics. We avoid third-party handling risks to guarantee maximum product integrity upon arrival.
                 </p>
               </div>
-              <div className="mt-8 pt-4 border-t border-[#edf4e8]">
-                <span className="inline-block bg-[#e3ebdb] px-3.5 py-1.5 rounded-full text-[#7fae1c] text-[12px] font-bold">
-                  HACCP Compliant Protocol
-                </span>
-              </div>
             </div>
 
             {/* Pillar 2 */}
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm flex flex-col justify-between border border-[#d9e7d3]">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-5">
-                  <span className="material-symbols-outlined text-[32px]">hub</span>
+            <div className="group relative overflow-hidden bg-white p-8 md:p-10 rounded-[28px] shadow-[0_10px_30px_rgba(30,70,32,0.06)] border border-[#dce8d3] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(214,40,57,0.14)] hover:border-[#d62839]/40">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d62839] via-[#c91f30] to-[#a81827] opacity-85 group-hover:h-2 transition-all duration-300" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-5 right-6 font-display text-[56px] font-black leading-none text-[#d62839]/[0.08] group-hover:text-[#d62839]/[0.14] transition-colors"
+              >
+                02
+              </span>
+              <div className="relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#d62839] to-[#a81827] flex items-center justify-center text-white shadow-md mb-6 transition-transform duration-300 group-hover:scale-110">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
                 </div>
-                <h3 className="font-display font-bold text-[20px] text-[#6a9415] mb-3">
+                <h3 className="font-display font-extrabold text-[22px] text-[#1e4620] leading-snug mb-3 group-hover:text-[#c91f30] transition-colors">
                   Canadian Distribution Network
                 </h3>
                 <p className="text-[15px] text-[#3c5637] leading-relaxed">
                   Centrally hubbed at our Scarborough corporate facility, servicing regional supermarket chains, specialized ethnic grocers, and commercial food groups across Ontario and nationwide.
                 </p>
               </div>
-              <div className="mt-8 pt-4 border-t border-[#edf4e8]">
-                <span className="inline-block bg-[#e3ebdb] px-3.5 py-1.5 rounded-full text-[#7fae1c] text-[12px] font-bold">
-                  Fleet Delivery &amp; LTL Freight
-                </span>
-              </div>
             </div>
 
             {/* Pillar 3 */}
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm flex flex-col justify-between border border-[#d9e7d3]">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c] mb-5">
-                  <span className="material-symbols-outlined text-[32px]">storefront</span>
+            <div className="group relative overflow-hidden bg-white p-8 md:p-10 rounded-[28px] shadow-[0_10px_30px_rgba(30,70,32,0.06)] border border-[#dce8d3] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(15,107,92,0.14)] hover:border-[#0f6b5c]/40">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0f6b5c] via-[#135c50] to-[#b5e253] opacity-85 group-hover:h-2 transition-all duration-300" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-5 right-6 font-display text-[56px] font-black leading-none text-[#0f6b5c]/[0.08] group-hover:text-[#0f6b5c]/[0.14] transition-colors"
+              >
+                03
+              </span>
+              <div className="relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0f6b5c] to-[#1e4620] flex items-center justify-center text-[#b5e253] shadow-md mb-6 transition-transform duration-300 group-hover:scale-110">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
                 </div>
-                <h3 className="font-display font-bold text-[20px] text-[#6a9415] mb-3">
+                <h3 className="font-display font-extrabold text-[22px] text-[#1e4620] leading-snug mb-3 group-hover:text-[#0f6b5c] transition-colors">
                   Reliable Retailer Supply Chain
                 </h3>
                 <p className="text-[15px] text-[#3c5637] leading-relaxed">
                   Guaranteed replenishment cycles, standardized master carton packaging, UPC coding, and complete institutional traceability for smooth store-level merchandising.
                 </p>
-              </div>
-              <div className="mt-8 pt-4 border-t border-[#edf4e8]">
-                <span className="inline-block bg-[#e3ebdb] px-3.5 py-1.5 rounded-full text-[#7fae1c] text-[12px] font-bold">
-                  High Stock Availability
-                </span>
               </div>
             </div>
           </div>
@@ -963,185 +542,195 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================= */}
+      {/* ========================================================= */}
       {/* SECTION 6: WHOLESALE INQUIRY & CONTACT                    */}
       {/* ========================================================= */}
-      <section className="w-full py-24 bg-[#f4fcec]" id="wholesale-inquiry">
+      <section className="w-full py-20 lg:py-24 bg-[#faf8f4] border-t border-[#e5e2d9]" id="wholesale-inquiry">
         <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="bg-[#e9f0e1] rounded-3xl p-8 md:p-14 shadow-md border border-[#dce6d3]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Left Column Details */}
-              <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-                <div>
-                  <div className="inline-flex items-center gap-2 bg-[#e3ebdb] text-[#446744] px-3.5 py-1.5 rounded-full w-fit mb-4">
-                    <span className="material-symbols-outlined text-[16px]">business_center</span>
-                    <span className="text-[12px] font-bold uppercase">Direct Institutional Sales</span>
-                  </div>
-                  <h2 className="font-display text-[30px] md:text-[38px] font-bold text-[#6a9415] tracking-tight leading-snug">
-                    Partner with Rose for Trusted Food Distribution across Canada
-                  </h2>
-                  <p className="text-[17px] text-[#3c5637] mt-3 leading-relaxed">
-                    Connect directly with our Scarborough commercial sales team for container pricing, pallet allocations, delivery schedules, and current product availability sheets.
-                  </p>
-                </div>
+          <div className="overflow-hidden rounded-[32px] shadow-[0_24px_70px_rgba(30,70,32,0.12)] grid grid-cols-1 lg:grid-cols-12 border border-[#e0e4d8]">
+            {/* Left Column: Deep Green Architectural Brand Panel */}
+            <div className="relative overflow-hidden lg:col-span-5 bg-gradient-to-br from-[#1e4620] via-[#135c50] to-[#0f6b5c] text-white p-9 sm:p-12 flex flex-col justify-between">
+              <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#b5e253]/20 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#d62839]/25 blur-3xl" />
 
-                <div className="space-y-3.5 pt-2">
-                  <div className="flex items-center gap-4 bg-white p-4.5 rounded-2xl shadow-sm border border-[#e1edd8]">
-                    <div className="w-11 h-11 rounded-xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c]">
-                      <span className="material-symbols-outlined text-[22px]">call</span>
-                    </div>
-                    <div>
-                      <span className="text-[12px] font-semibold text-[#4e6749] uppercase block">Sales Desk Hotline</span>
-                      <a
-                        className="font-display text-[18px] font-bold text-[#6a9415] hover:text-[#7fae1c] transition-colors"
-                        href="tel:6477782595"
-                      >
-                        647-778-2595
-                      </a>
-                    </div>
-                  </div>
+              <div className="relative z-10">
+                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#b5e253] mb-5">
+                  <span className="w-6 h-0.5 bg-[#b5e253]" />
+                  Wholesale &amp; Distribution
+                </span>
+                <h2 className="font-display text-[36px] sm:text-[42px] font-extrabold tracking-tight leading-[1.08] text-white">
+                  Let&apos;s build a lasting{" "}
+                  <span className="text-[#b5e253]">supply partnership.</span>
+                </h2>
+                <p className="text-[15.5px] text-white/80 mt-5 leading-relaxed">
+                  Reach our Scarborough sales team directly for container pricing, pallet allocations, delivery schedules, and current availability sheets.
+                </p>
+              </div>
 
-                  <div className="flex items-center gap-4 bg-white p-4.5 rounded-2xl shadow-sm border border-[#e1edd8]">
-                    <div className="w-11 h-11 rounded-xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c]">
-                      <span className="material-symbols-outlined text-[22px]">mail</span>
-                    </div>
-                    <div>
-                      <span className="text-[12px] font-semibold text-[#4e6749] uppercase block">Commercial Inquiries</span>
-                      <a
-                        className="font-display text-[18px] font-bold text-[#6a9415] hover:text-[#7fae1c] transition-colors"
-                        href="mailto:info@jamunafoods.com"
-                      >
-                        info@jamunafoods.com
-                      </a>
-                    </div>
+              <div className="relative z-10 mt-12 space-y-5 border-t border-white/15 pt-8">
+                <a href="tel:+14164185957" className="group flex items-center gap-4 hover:translate-x-1 transition-transform">
+                  <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[#b5e253] shrink-0 group-hover:bg-[#b5e253] group-hover:text-[#1e4620] transition-colors">
+                    <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
                   </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/60 block">Sales Desk</span>
+                    <span className="font-display text-[17px] font-bold text-white">+1 (416) 418-5957</span>
+                  </div>
+                </a>
 
-                  <div className="flex items-center gap-4 bg-white p-4.5 rounded-2xl shadow-sm border border-[#e1edd8]">
-                    <div className="w-11 h-11 rounded-xl bg-[#eff6e6] flex items-center justify-center text-[#7fae1c]">
-                      <span className="material-symbols-outlined text-[22px]">location_on</span>
-                    </div>
-                    <div>
-                      <span className="text-[12px] font-semibold text-[#4e6749] uppercase block">Distribution Center</span>
-                      <span className="text-[15px] font-semibold text-[#6a9415]">
-                        760 Birchmount Rd # 42, Scarborough, ON
-                      </span>
-                    </div>
+                <a href="mailto:info@jamunafoods.com" className="group flex items-center gap-4 hover:translate-x-1 transition-transform">
+                  <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[#b5e253] shrink-0 group-hover:bg-[#b5e253] group-hover:text-[#1e4620] transition-colors">
+                    <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/60 block">Email</span>
+                    <span className="font-display text-[17px] font-bold text-white">info@jamunafoods.com</span>
+                  </div>
+                </a>
+
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[#b5e253] shrink-0">
+                    <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/60 block">Distribution Center</span>
+                    <p className="font-display text-[16px] font-bold text-white leading-snug">
+                      Unit 42 760 Birchmount Road,
+                      <br />
+                      Scarborough, ON
+                      <br />
+                      M1K 5H8
+                    </p>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Form */}
-              <div className="lg:col-span-6 bg-white p-8 md:p-10 rounded-3xl shadow-sm flex flex-col justify-between border border-[#dce6d3]">
-                <div>
-                  <h3 className="font-display text-[22px] font-bold text-[#6a9415] mb-1.5">
-                    Request Wholesale Catalog &amp; Rate Sheet
-                  </h3>
-                  <p className="text-[14px] text-[#4e6749] mb-6">
-                    Institutional &amp; reseller verification required. We do not service individual retail orders.
-                  </p>
+            {/* Right Column: Minimalist Architectural Underline Form */}
+            <div className="lg:col-span-7 bg-white p-9 sm:p-12">
+              <h3 className="font-display text-[26px] font-extrabold text-[#1e4620] tracking-tight">
+                Wholesale Inquiry
+              </h3>
+              <p className="text-[14px] text-[#5c6d59] mt-1 mb-8">
+                Strictly wholesale and institutional inquiries. Response within one business day.
+              </p>
 
-                  <form className="space-y-4" onSubmit={handleSubmit}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                          Company / Store Name *
-                        </label>
-                        <input
-                          className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                          placeholder="e.g. Metro Halal Foods"
-                          required
-                          type="text"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                          Business Number / Reseller ID
-                        </label>
-                        <input
-                          className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                          placeholder="CRA # or Reseller Lic."
-                          type="text"
-                        />
-                      </div>
-                    </div>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Company / Store Name *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="e.g. Metro Foods"
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Address *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Street, City, Province"
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors"
+                    />
+                  </div>
+                </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                          Contact Name *
-                        </label>
-                        <input
-                          className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                          placeholder="Full Name"
-                          required
-                          type="text"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                          Phone Number *
-                        </label>
-                        <input
-                          className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                          placeholder="647-000-0000"
-                          required
-                          type="tel"
-                        />
-                      </div>
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Contact Name *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Full Name"
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Phone Number *
+                    </label>
+                    <input
+                      required
+                      type="tel"
+                      placeholder="647-000-0000"
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors"
+                    />
+                  </div>
+                </div>
 
-                    <div>
-                      <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                        Business Email *
-                      </label>
-                      <input
-                        className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                        placeholder="procurement@company.ca"
-                        required
-                        type="email"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                        Product Lines of Interest *
-                      </label>
-                      <select className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]">
-                        <option>Freshwater Fish (IQF Ayer, Boal, Bata)</option>
-                        <option>Frozen Vegetables &amp; Produce</option>
-                        <option>Authentic Snacks &amp; Porota</option>
-                        <option>Traditional Sweets &amp; Dairy</option>
-                        <option>Grains, Lentils &amp; Dry Foods</option>
-                        <option>Full Multi-Category Institutional Order</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="text-[12px] font-semibold text-[#3c5637] block mb-1">
-                        Message or Volume Specifications
-                      </label>
-                      <textarea
-                        className="w-full bg-[#eff6e6] text-[#6a9415] px-4 py-2.5 rounded-xl text-[14px] border border-[#dbe6d1] focus:outline-none focus:ring-2 focus:ring-[#2d5c27]"
-                        placeholder="Approximate pallet volume, weekly or monthly requirements, store locations..."
-                        rows={3}
-                      />
-                    </div>
-
-                    <button
-                      className="w-full bg-[#204b1d] hover:bg-[#163714] text-white text-[14px] font-semibold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-                      type="submit"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Business Email *
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      placeholder="procurement@company.ca"
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                      Product Lines of Interest *
+                    </label>
+                    <select
+                      required
+                      className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] focus:outline-none focus:border-[#6a9415] transition-colors"
                     >
-                      <span>Submit Wholesale Catalog Request</span>
-                      <span className="material-symbols-outlined text-[18px]">send</span>
-                    </button>
-                  </form>
-
-                  {formSubmitted && (
-                    <div className="mt-4 p-4 bg-[#c3eabe] rounded-xl text-[#1b3e17] text-[14px] font-medium text-center border border-[#aad1a6]">
-                      Thank you! Your institutional inquiry has been forwarded to our Scarborough distribution team. We will review your account credentials and respond within 1 business day.
-                    </div>
-                  )}
+                      <option value="whole-fish">Whole Fish</option>
+                      <option value="block-fish">Block Fish (250g / 500g / Vacuum Pack)</option>
+                      <option value="frozen-vegetables">Frozen Vegetables</option>
+                      <option value="snacks">Snacks</option>
+                      <option value="all">All Product Lines</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-[#6a9415] uppercase tracking-[0.14em] mb-1.5">
+                    Message or Volume Specifications
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Approximate pallet volume, delivery frequency, or store locations..."
+                    className="w-full py-2.5 bg-transparent border-0 border-b-2 border-[#dce1d5] text-[15px] text-[#1e4620] placeholder:text-[#98a696] focus:outline-none focus:border-[#6a9415] transition-colors resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto px-10 bg-[#b5e253] hover:bg-[#1e4620] text-[#1e4620] hover:text-white font-extrabold text-[13px] uppercase tracking-[0.16em] py-4 rounded-full transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm hover:shadow-lg cursor-pointer"
+                >
+                  <span>Submit Inquiry</span>
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </form>
+
+              {formSubmitted && (
+                <div className="mt-6 p-4 bg-[#eef5e6] rounded-xl text-[#1e4620] text-[14px] font-medium border border-[#b5e253]">
+                  Thank you! Your inquiry has been received by our Scarborough team. We will respond within one business day.
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1150,65 +739,74 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* FOOTER                                                    */}
       {/* ========================================================= */}
-      <footer className="w-full bg-[#e3ebdb] text-[#6a9415] border-t border-[#d5e0cb]">
-        <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 py-16">
+      <footer className="relative overflow-hidden w-full bg-[#b5e253] text-white border-t border-[#9ecb3c]">
+        {/* Background Watermark: Shadowed Brand Name */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-2 text-center font-display font-black uppercase tracking-[0.08em] sm:tracking-[0.12em] leading-none text-[32px] sm:text-[84px] lg:text-[128px] text-[#1e4620]/[0.09] drop-shadow-[0_6px_14px_rgba(30,70,32,0.12)] whitespace-nowrap"
+        >
+          THE ROSE BRAND
+        </div>
+
+        <div className="relative z-10 max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 w-fit shadow-sm">
                 <img
                   src="/images/rose-brand-logo-only.png"
                   alt="The Rose Brand Logo"
-                  className="h-12 w-auto object-contain"
+                  className="h-9 w-auto object-contain"
                 />
               </div>
-              <p className="text-[14px] text-[#3c5637] leading-relaxed">
+              <p className="text-[16px] text-white/95 leading-relaxed font-medium">
                 Wholesale food import, commercial supply-chain logistics, and premium ethnic staples distributed with certified quality across North America.
               </p>
-              <span className="text-[12px] font-bold text-[#7fae1c]">
+              <span className="text-[15px] font-bold text-white drop-shadow-xs">
                 Quality You Trust. Products You Love.
               </span>
             </div>
 
             <div className="flex flex-col gap-3">
-              <span className="font-display font-semibold text-[17px] text-[#6a9415]">
+              <span className="font-display font-bold text-[22px] text-white">
                 Quick Links
               </span>
-              <ul className="flex flex-col gap-2 text-[14px]">
-                <li><a href="#" className="text-[#3c5637] hover:text-[#6a9415] transition-colors">Home</a></li>
-                <li><a href="#about" className="text-[#3c5637] hover:text-[#6a9415] transition-colors">About Us</a></li>
-                <li><a href="#product-catalog" className="text-[#3c5637] hover:text-[#6a9415] transition-colors">All Product Categories</a></li>
-                <li><a href="#pillars" className="text-[#3c5637] hover:text-[#6a9415] transition-colors">Why Partner With Us</a></li>
-                <li><a href="#wholesale-inquiry" className="text-[#3c5637] hover:text-[#6a9415] transition-colors">Wholesale Inquiry</a></li>
+              <ul className="flex flex-col gap-2.5 text-[16px]">
+                <li><a href="#" className="text-white/90 hover:text-white hover:underline transition-colors">Home</a></li>
+                <li><a href="/about" className="text-white/90 hover:text-white hover:underline transition-colors">About Us</a></li>
+                <li><a href="#what-we-offer" className="text-white/90 hover:text-white hover:underline transition-colors">What We Offer</a></li>
+                <li><a href="#pillars" className="text-white/90 hover:text-white hover:underline transition-colors">Why Partner With Us</a></li>
+                <li><a href="#wholesale-inquiry" className="text-white/90 hover:text-white hover:underline transition-colors">Wholesale Inquiry</a></li>
               </ul>
             </div>
 
             <div className="flex flex-col gap-3">
-              <span className="font-display font-semibold text-[17px] text-[#6a9415]">
+              <span className="font-display font-bold text-[22px] text-white">
                 Product Categories
               </span>
-              <ul className="flex flex-col gap-2 text-[14px] text-[#3c5637]">
-                <li><a href="#product-catalog" className="hover:text-[#6a9415] transition-colors">Cold-Chain Fish &amp; Seafood</a></li>
-                <li><a href="#product-catalog" className="hover:text-[#6a9415] transition-colors">Ethnic Snacks &amp; Confectionery</a></li>
-                <li><a href="#product-catalog" className="hover:text-[#6a9415] transition-colors">Packaged Dry Foods &amp; Spices</a></li>
-                <li><a href="#product-catalog" className="hover:text-[#6a9415] transition-colors">Wholesale Grain &amp; Rice</a></li>
-                <li><a href="#product-catalog" className="hover:text-[#6a9415] transition-colors">Fresh &amp; Frozen Vegetables</a></li>
+              <ul className="flex flex-col gap-2.5 text-[16px]">
+                <li><a href="#what-we-offer" className="text-white/90 hover:text-white hover:underline transition-colors">Whole Fish</a></li>
+                <li><a href="#what-we-offer" className="text-white/90 hover:text-white hover:underline transition-colors">Block Fish</a></li>
+                <li><a href="#what-we-offer" className="text-white/90 hover:text-white hover:underline transition-colors">Frozen Vegetables</a></li>
+                <li><a href="#what-we-offer" className="text-white/90 hover:text-white hover:underline transition-colors">Snacks</a></li>
               </ul>
             </div>
 
             <div className="flex flex-col gap-3">
-              <span className="font-display font-semibold text-[17px] text-[#6a9415]">
+              <span className="font-display font-bold text-[22px] text-white">
                 Corporate Headquarters
               </span>
-              <address className="not-italic text-[14px] text-[#3c5637] flex flex-col gap-2">
+              <address className="not-italic text-[16px] text-white/95 flex flex-col gap-2.5 font-medium">
                 <p>
-                  760 Birchmount Rd # 42,
+                  Unit 42 760 Birchmount Road,
                   <br />
-                  Scarborough, ON, Canada
+                  Scarborough, ON
+                  <br />
+                  M1K 5H8
                 </p>
-                <p>Phone: 647-778-2595</p>
+                <p>Phone: +1 (416) 418-5957</p>
                 <p>Email: info@jamunafoods.com</p>
-                <div className="mt-2 inline-flex items-center gap-2 bg-[#d6e3cd] px-3.5 py-1.5 rounded-full w-fit">
-                  <span className="text-[12px] font-bold text-[#7fae1c]">
+                <div className="mt-2 inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-3.5 py-1.5 rounded-full w-fit border border-white/30">
+                  <span className="text-[13px] font-bold text-white">
                     HACCP &amp; Cold Chain Certified
                   </span>
                 </div>
@@ -1216,8 +814,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-14 pt-6 border-t border-[#d0dec4] flex flex-col sm:flex-row items-center justify-between gap-4 text-[#4e6749] text-[12px] font-medium">
-            <div>© 2024 The Rose Brand. All Rights Reserved. Institutional B2B Distribution.</div>
+          <div className="mt-14 pt-6 border-t border-white/25 flex flex-col sm:flex-row items-center justify-end gap-4 text-white/90 text-[14px] font-medium">
             <div>Strictly Wholesale Inquiries Only. No Retail Ordering.</div>
           </div>
         </div>
