@@ -115,7 +115,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-5 sm:gap-7 lg:gap-8 text-[12px] lg:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-500">
+          <nav className="hidden lg:flex items-center gap-5 sm:gap-7 lg:gap-8 text-[12px] lg:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-500">
             {/* Home Link */}
             <Link
               href="/"
@@ -294,10 +294,10 @@ export default function Navbar() {
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors cursor-pointer ${
+            className={`lg:hidden shrink-0 flex items-center justify-center w-10 h-10 rounded-full transition-colors cursor-pointer ${
               scrolled
                 ? "text-[#1e4620] hover:bg-[#1e4620]/10"
-                : "text-[#1e4620] bg-white/80 hover:bg-white shadow-sm"
+                : "text-[#1e4620] bg-white/90 hover:bg-white shadow-sm"
             }`}
           >
             {mobileMenuOpen ? (
@@ -317,7 +317,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#faf8f4] border-t border-[#dce4d3] shadow-xl px-6 py-5 flex flex-col gap-3 text-[14px] font-bold uppercase tracking-wider text-[#1e4620]">
+          <div className="lg:hidden bg-[#faf8f4] border-t border-[#dce4d3] shadow-xl px-6 py-5 flex flex-col gap-3 text-[14px] font-bold uppercase tracking-wider text-[#1e4620]">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
