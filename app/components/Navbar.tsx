@@ -90,13 +90,13 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] z-50 transition-all duration-500 ease-in-out ${
           scrolled
             ? "bg-[#eef5e6]/95 backdrop-blur-md shadow-[0_4px_25px_rgba(0,0,0,0.12)] py-2 sm:py-2.5 border-b border-[#dbe8d2]"
             : "bg-[#b5e253] text-[#6a9415] py-3 sm:py-3.5 shadow-md border-b border-[#9ecb3c]"
         }`}
       >
-        <div className="w-full px-4 sm:px-8 lg:px-12 flex items-center justify-between transition-all duration-500">
+        <div className="w-full max-w-full px-4 sm:px-8 lg:px-12 flex items-center justify-between transition-all duration-500">
           <Link
             href="/"
             className={`shrink-0 inline-flex items-center justify-center transition-all duration-500 hover:scale-105 ${

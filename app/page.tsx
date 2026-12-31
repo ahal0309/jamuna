@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -331,7 +331,7 @@ export default function HomePage() {
         {/* SLIDE 2: OUR MISSION */}
         <section
           id="mission"
-          className="md:sticky md:top-0 z-20 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0f6b5c] via-[#135c50] to-[#1e4620] text-white flex items-center overflow-hidden rounded-t-[24px] sm:rounded-t-[36px] shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
+          className="md:sticky md:top-0 z-20 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0f6b5c] via-[#135c50] to-[#1e4620] text-white flex items-center overflow-hidden rounded-none md:rounded-t-[36px] md:shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
         >
           <div className="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#b5e253]/15 blur-3xl" />
           <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -390,7 +390,7 @@ export default function HomePage() {
         {/* SLIDE 3: OUR VALUES */}
         <section
           id="values"
-          className="md:sticky md:top-0 z-30 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#c91f30] via-[#d62839] to-[#a81827] text-white flex items-center overflow-hidden rounded-t-[24px] sm:rounded-t-[36px] shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
+          className="md:sticky md:top-0 z-30 w-full min-h-[auto] md:min-h-screen py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#c91f30] via-[#d62839] to-[#a81827] text-white flex items-center overflow-hidden rounded-none md:rounded-t-[36px] md:shadow-[0_-22px_60px_rgba(0,0,0,0.28)]"
         >
           <div className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#13b095]/22 blur-3xl" />
           <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
